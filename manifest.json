@@ -11,7 +11,7 @@
       "all_frames": true,
       "exclude_globs": [  ],
       "include_globs": [ "*" ],
-      "js": [ "foo.js", "scripts.js" ],
+      "js": [ "font-types.js", "fonts-by-type.js", "foo.js" ],
       "matches": [ "http://*/*", "https://*/*" ],
       "run_at": "document_start"
    } ],

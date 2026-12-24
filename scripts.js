@@ -3,7 +3,17 @@ function save_options() {
   var select = document.getElementsByName("font_name");
   var fontname = select.item(0).value;
 
-  chrome.storage.sync.set({'fontname': fontname}, function() {
+  var settings = {
+    'fontname': fontname,
+    'separate_fonts': document.getElementById("separate_fonts").checked,
+    'fonts': {
+      sans: document.getElementById("font_sans").value.trim(),
+      serif: document.getElementById("font_serif").value.trim(),
+      mono: document.getElementById("font_mono").value.trim()
+    }
+  };
+
+  chrome.storage.sync.set(settings, function() {
     console.log('fontname is set to ' + fontname);
   });
 
@@ -17,15 +27,24 @@ function save_options() {
 
 function restore_options() {
 
-  chrome.storage.sync.get(['fontname'], function(items) {
-    var input = document.getElementById("font_name");
+  chrome.storage.sync.get(['fontname', 'separate_fonts', 'fonts'], function(items) {
+    var fonts = items.fonts || {};
 
-    if (input) {
-      input.value = items.fontname;
-    }
-
+    document.getElementById("font_name").value = items.fontname || "";
+    // Users who switch over start with their single font in the sans field.
+    document.getElementById("font_sans").value = fonts.sans || (items.separate_fonts ? "" : items.fontname || "");
+    document.getElementById("font_serif").value = fonts.serif || "";
+    document.getElementById("font_mono").value = fonts.mono || "";
+    document.getElementById("separate_fonts").checked = !!items.separate_fonts;
+    show_font_fields();
   });
 
+}
+
+function show_font_fields() {
+  var separate = document.getElementById("separate_fonts").checked;
+  document.getElementById("single-font").hidden = separate;
+  document.getElementById("fonts-by-type").hidden = !separate;
 }
 
 function exclude_current_site() {
@@ -111,6 +130,8 @@ document.addEventListener('DOMContentLoaded', function() {
     link.addEventListener('click', function() {save_options();});
   }
   
+  document.getElementById("separate_fonts").addEventListener('change', show_font_fields);
+
   var excludeButton = document.getElementById("exclude-current-site");
   if (excludeButton != undefined) {
     excludeButton.addEventListener('click', function() {exclude_current_site();});

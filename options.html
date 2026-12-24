@@ -27,8 +27,17 @@
 </head>
 <body>
 
-	<span>font-name:</span>
-	<input id="font_name" type="text" name="font_name" value="" size="50" placeholder="Consolas"><br><br>
+	<label><input id="separate_fonts" type="checkbox"> separate fonts for sans, serif and mono</label><br><br>
+	<div id="single-font">
+		<span>font-name:</span>
+		<input id="font_name" type="text" name="font_name" value="" size="50" placeholder="Consolas"><br><br>
+	</div>
+	<div id="fonts-by-type" hidden>
+		<label>sans:<br><input id="font_sans" type="text" size="50" placeholder="Segoe UI"></label><br><br>
+		<label>serif:<br><input id="font_serif" type="text" size="50" placeholder="Georgia"></label><br><br>
+		<label>mono:<br><input id="font_mono" type="text" size="50" placeholder="Consolas"></label><br><br>
+		<span>Leave a field empty to keep the site's own font.</span><br><br>
+	</div>
 	<button id="click-this">save</button>
 	<br>
 	<span id="status"></span>

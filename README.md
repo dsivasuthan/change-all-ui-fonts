@@ -8,6 +8,7 @@ Transform the appearance of any website by changing all fonts to your preferred 
 
 **Key Features:**
 - Apply custom fonts to all websites instantly
+- Optionally use separate fonts for sans, serif and mono text
 - Exclude specific sites from font changes
 - Sync settings across all your devices
 - Built with modern Manifest V3 for reliability
@@ -33,7 +34,18 @@ Transform the appearance of any website by changing all fonts to your preferred 
 4. Refresh any open web pages to see the font changes
 5. Use "Exclude site" to prevent font changes on specific websites
 
+### Separate fonts by type
+Tick "separate fonts for sans, serif and mono" to choose a font for each type. An empty field keeps the site's own font.
+
+The type comes from the site's `font-family` list. Icon fonts, math fonts and fonts whose type can't be recognised are left alone.
+
 ## Changelog
+
+### Unreleased
+- **New Feature**: Separate fonts for sans, serif and mono text (off by default)
+- **Bug Fixes**:
+  - The options script no longer runs on every web page, where it threw an error
+  - The font field no longer shows "undefined" before a font is saved
 
 ### Version 1.5.1 (Latest)
 - **Enhanced Font Exclusion**: Added more elements to the font exclusion list
